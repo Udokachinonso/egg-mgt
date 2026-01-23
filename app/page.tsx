@@ -20,17 +20,24 @@ export default function Home() {
   useEffect(() => {
     // Check initial auth state
     const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (session?.user) {
-        setUser(session.user)
+      try {
+        const { data } = await supabase.auth.getSession()
+        console.log('AUTH getSession data:', data)
+        const session = data?.session ?? null
+        if (session?.user) {
+          setUser(session.user)
+        }
+      } catch (err) {
+        console.error('getSession error:', err)
       }
     }
-    
+
     checkUser()
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
+        console.log('AUTH onAuthStateChange event:', _event, session)
         if (session?.user) {
           setUser(session.user)
         } else {
@@ -39,7 +46,13 @@ export default function Home() {
       }
     )
 
-    return () => subscription.unsubscribe()
+    return () => {
+      try {
+        subscription?.unsubscribe()
+      } catch (err) {
+        console.error('unsubscribe error:', err)
+      }
+    }
   }, [setUser])
 
   const handleNotificationsClick = () => {
