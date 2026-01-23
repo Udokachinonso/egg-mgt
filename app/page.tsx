@@ -17,7 +17,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>("dashboard")
   const { user, isAuthenticated, isSuperAdmin, setUser } = useAuthStore()
 
-  useEffect(() => {
+    useEffect(() => {
     // Check initial auth state
     const checkUser = async () => {
       try {
@@ -54,6 +54,7 @@ export default function Home() {
       }
     }
   }, [setUser])
+
 
   const handleNotificationsClick = () => {
     setActiveTab("notifications")
