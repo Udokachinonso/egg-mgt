@@ -22,7 +22,7 @@ interface HeaderProps {
 
 export function Header({ onNotificationsClick, onProfileClick }: HeaderProps) {
   const notifications = useStore((state) => state.notifications)
-  const { currentUser, logout } = useAuthStore()
+  const { currentUser, signOut } = useAuthStore()
   const unreadCount = notifications.filter((n) => !n.read).length
 
   const getInitials = (name: string) => {
@@ -101,7 +101,7 @@ export function Header({ onNotificationsClick, onProfileClick }: HeaderProps) {
                 Profile Settings
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={logout} className="text-destructive">
+              <DropdownMenuItem onClick={signOut} className="text-destructive">
                 <LogOut className="mr-2 h-4 w-4" />
                 Log Out
               </DropdownMenuItem>

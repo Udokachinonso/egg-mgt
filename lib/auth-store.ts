@@ -1,6 +1,7 @@
 "use client"
 
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import { supabase } from './supabase'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 import type { User as UserType } from './types'
@@ -28,7 +29,9 @@ interface AuthState {
   changePassword: (id: string, newPassword: string) => void
 }
 
-export const useAuthStore = create<AuthState>((set, get) => ({
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set, get) => ({
   user: null,
   isAuthenticated: false,
   isSuperAdmin: false,
