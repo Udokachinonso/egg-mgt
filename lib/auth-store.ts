@@ -22,7 +22,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   isAuthenticated: false,
   isSuperAdmin: false,
       
-      signUp: async (email, password, metadata) => {
+            signUp: async (email, password, metadata) => {
         try {
           const { data, error } = await supabase.auth.signUp({
             email,
@@ -43,7 +43,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         }
       },
       
-      signIn: async (email, password) => {
+            signIn: async (email, password) => {
         try {
           // call supabase and log raw response
           const { data, error } = await supabase.auth.signInWithPassword({
