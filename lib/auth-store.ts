@@ -76,7 +76,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           isAuthenticated: !!user, 
           isSuperAdmin 
         })
-      }
+      },
     })
   )
 )

@@ -320,7 +320,7 @@ export const useStore = create<StoreState>((set, get) => ({
         }
         
         return { newPurchase, updatedPreviousPurchases: updatedPurchaseIds }
-      }
+      },
     })
   )
 )
