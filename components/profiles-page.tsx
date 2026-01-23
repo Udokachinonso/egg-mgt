@@ -125,15 +125,34 @@ export function ProfilesPage() {
                     </div>
                   </div>
                   <Badge
-                    variant={user.role === "super_admin" ? "default" : "secondary"}
+                    variant={isCurrentUser ? (isSuperAdmin ? "default" : "secondary") : (user.role === "super_admin" ? "default" : "secondary")}
                     className="flex items-center gap-1"
                   >
-                    {user.role === "super_admin" ? (
-                      <ShieldCheck className="h-3 w-3" />
+                    {isCurrentUser ? (
+                      isSuperAdmin ? (
+                        <>
+                          <ShieldCheck className="h-3 w-3" />
+                          Super Admin
+                        </>
+                      ) : (
+                        <>
+                          <Shield className="h-3 w-3" />
+                          Sales Team
+                        </>
+                      )
                     ) : (
-                      <Shield className="h-3 w-3" />
+                      user.role === "super_admin" ? (
+                        <>
+                          <ShieldCheck className="h-3 w-3" />
+                          Super Admin
+                        </>
+                      ) : (
+                        <>
+                          <Shield className="h-3 w-3" />
+                          Sales Team
+                        </>
+                      )
                     )}
-                    {user.role === "super_admin" ? "Super Admin" : "Sales Team"}
                   </Badge>
                 </div>
               </CardHeader>
