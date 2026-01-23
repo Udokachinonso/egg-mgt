@@ -1,7 +1,6 @@
 "use client"
 
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
 import { supabase } from './supabase'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
@@ -18,12 +17,10 @@ interface AuthState {
   setUser: (user: SupabaseUser | null) => void
 }
 
-export const useAuthStore = create<AuthState>()(
-  persist(
-    (set, get) => ({
-      user: null,
-      isAuthenticated: false,
-      isSuperAdmin: false,
+export const useAuthStore = create<AuthState>((set, get) => ({
+  user: null,
+  isAuthenticated: false,
+  isSuperAdmin: false,
       
       signUp: async (email, password, metadata) => {
         const { data, error } = await supabase.auth.signUp({
@@ -80,9 +77,6 @@ export const useAuthStore = create<AuthState>()(
           isSuperAdmin 
         })
       },
-    }),
-    {
-      name: 'egg-depot-auth',
-    }
+    })
   )
 )

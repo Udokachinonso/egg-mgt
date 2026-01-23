@@ -1,7 +1,6 @@
 "use client"
 
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
 import type { Batch, Customer, Purchase, Notification } from './types'
 
 interface StoreState {
@@ -50,13 +49,11 @@ interface StoreState {
 
 const generateId = () => Math.random().toString(36).substring(2, 15)
 
-export const useStore = create<StoreState>()(
-  persist(
-    (set, get) => ({
-      batches: [],
-      customers: [],
-      purchases: [],
-      notifications: [],
+export const useStore = create<StoreState>((set, get) => ({
+  batches: [],
+  customers: [],
+  purchases: [],
+  notifications: [],
       
       // Batch actions
       addBatch: (batch) => {
@@ -324,9 +321,6 @@ export const useStore = create<StoreState>()(
         
         return { newPurchase, updatedPreviousPurchases: updatedPurchaseIds }
       },
-    }),
-    {
-      name: 'egg-depot-storage',
-    }
+    })
   )
 )
