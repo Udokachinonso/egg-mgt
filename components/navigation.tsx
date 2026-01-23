@@ -23,7 +23,7 @@ const adminTabs = [
 
 export function Navigation({ activeTab, onTabChange }: NavigationProps) {
   const { isSuperAdmin } = useAuthStore()
-  const tabs = isSuperAdmin() ? [...baseTabs, ...adminTabs] : baseTabs
+  const tabs = isSuperAdmin ? [...baseTabs, ...adminTabs] : baseTabs
 
   return (
     <nav className="border-b border-border bg-card">

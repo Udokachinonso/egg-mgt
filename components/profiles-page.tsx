@@ -53,7 +53,7 @@ export function ProfilesPage() {
       user.email.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
-  const isCurrentUserSuperAdmin = isSuperAdmin()
+  const isCurrentUserSuperAdmin = isSuperAdmin
 
   const getInitials = (name: string) => {
     return name
@@ -526,7 +526,7 @@ function EditUserDialog({
   })
   const [avatar, setAvatar] = useState<string>(user.avatar || "")
 
-  const isCurrentUserSuperAdmin = isSuperAdmin()
+  const isCurrentUserSuperAdmin = isSuperAdmin
   const isEditingSelf = user.id === currentUser?.id
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {

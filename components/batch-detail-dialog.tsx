@@ -52,7 +52,7 @@ export function BatchDetailDialog({ batch, open, onOpenChange }: BatchDetailDial
   const batchPurchases = purchases.filter(p => p.batchId === batch.id)
   const financials = calculateBatchFinancials(batch.id)
   const totalQuantities = calculateBatchQuantities(batch.id)
-  const canEditDelete = isSuperAdmin()
+  const canEditDelete = isSuperAdmin
 
   const getCustomerName = (customerId: string) => {
     const customer = customers.find(c => c.id === customerId)

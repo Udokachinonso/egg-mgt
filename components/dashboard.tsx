@@ -30,7 +30,7 @@ export function Dashboard() {
   const [viewingBatch, setViewingBatch] = useState<Batch | null>(null)
   const [deletingBatchId, setDeletingBatchId] = useState<string | null>(null)
   
-  const canEditDelete = isSuperAdmin()
+  const canEditDelete = isSuperAdmin
 
   const totalRevenue = batches.reduce((sum, batch) => {
     const financials = calculateBatchFinancials(batch.id)

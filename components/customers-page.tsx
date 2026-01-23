@@ -32,7 +32,7 @@ export function CustomersPage() {
   const [viewingCustomer, setViewingCustomer] = useState<Customer | null>(null)
   const [deletingCustomerId, setDeletingCustomerId] = useState<string | null>(null)
 
-  const canEditDelete = isSuperAdmin()
+  const canEditDelete = isSuperAdmin
 
   const filteredCustomers = customers.filter(customer =>
     customer.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
